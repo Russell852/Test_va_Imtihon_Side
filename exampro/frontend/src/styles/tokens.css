@@ -1,0 +1,96 @@
+/*
+ * Design tokens. The ONLY place where raw colors live.
+ * :root = light theme (docs/design/Dizayn.png), [data-theme="dark"] overrides it.
+ * <html data-theme> is set before first paint by the inline script in app/layout.jsx.
+ */
+:root {
+  color-scheme: light;
+
+  --color-primary: #5b3fd0;
+  --color-primary-dark: #4a2fb8;
+  --color-primary-soft: #ece9fb;
+  --color-on-primary: #ffffff;
+  --color-bg: #f5f4fd;
+  --color-surface: #ffffff;
+  --color-border: #e6e3f5;
+  --color-text: #1c1b3a;
+  --color-muted: #6b6a85;
+  --color-success: #2e9e5b;
+  --color-success-bg: #e3f6e8;
+  --color-warning: #d9831a;
+  --color-warning-bg: #fff0dc;
+  --color-danger: #d94545;
+  --color-danger-bg: #ffe5e5;
+  --color-focus: #5b3fd0;
+
+  /* Illustrations (Bosh sahifa hero, exam banner): drawn with these only. */
+  --illus-skin: #f3c6a3;
+  --illus-skin-shade: #e3a982;
+  --illus-hair: #2a2150;
+  --illus-device: #34315a;
+  --illus-device-light: #8c88b8;
+  --illus-desk: #ddd8f5;
+  --illus-paper: #ffffff;
+  --illus-plant: #2e9e5b;
+  --illus-plant-dark: #237a46;
+  --illus-pot: #f0a35e;
+  --illus-accent: #ffb547;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 12px rgba(60, 40, 160, 0.08);
+  --shadow-nav: 0 1px 0 var(--color-border);
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --nav-height: 64px;
+  --content-max: 1200px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #7c63f0;
+  --color-primary-dark: #6a50e0;
+  --color-primary-soft: #2a2554;
+  --color-on-primary: #ffffff;
+  --color-bg: #12112a;
+  --color-surface: #1c1b3a;
+  --color-border: #2e2c55;
+  --color-text: #ecebff;
+  --color-muted: #9d9bc0;
+  --color-success: #4cc27e;
+  --color-success-bg: rgba(76, 194, 126, 0.2);
+  --color-warning: #f0a040;
+  --color-warning-bg: rgba(240, 160, 64, 0.2);
+  --color-danger: #f06a6a;
+  --color-danger-bg: rgba(240, 106, 106, 0.2);
+  --color-focus: #a796ff;
+
+  --illus-skin: #e0ae8a;
+  --illus-skin-shade: #c99470;
+  --illus-hair: #120f2a;
+  --illus-device: #4a4680;
+  --illus-device-light: #9d99d0;
+  --illus-desk: #2f2b5c;
+  --illus-paper: #26244a;
+  --illus-plant: #4cc27e;
+  --illus-plant-dark: #35995e;
+  --illus-pot: #d98a48;
+  --illus-accent: #f0a040;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+}

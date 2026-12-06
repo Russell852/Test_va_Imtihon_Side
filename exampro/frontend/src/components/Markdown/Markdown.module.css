@@ -1,0 +1,52 @@
+.md {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.md p,
+.md ul,
+.md ol,
+.md h3,
+.md h4,
+.md h5 {
+  margin: 0;
+}
+
+.md ul,
+.md ol {
+  padding-left: var(--space-5);
+}
+
+.md h3 {
+  font-size: var(--font-size-lg);
+}
+
+.md h4,
+.md h5 {
+  font-size: var(--font-size-md);
+}
+
+.md code,
+.md pre {
+  font-family: var(--font-mono);
+  /* Code must show "<<" as typed, not as a font ligature. */
+  font-variant-ligatures: none;
+  font-size: var(--font-size-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.md code {
+  padding: 0 var(--space-1);
+}
+
+.md pre {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  white-space: pre;
+}
