@@ -1,0 +1,7 @@
+/* Size comes from the caller's className (heroArt, bannerArt): no width here,
+   otherwise this rule and the caller's rule compete by stylesheet order. */
+.art {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
