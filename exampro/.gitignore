@@ -2,6 +2,7 @@
 CLAUDE.md
 **/CLAUDE.md
 .claude/
+design-ref/
 
 # Env and secrets
 .env
