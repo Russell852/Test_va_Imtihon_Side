@@ -109,3 +109,48 @@ def test_me_unknown_user(client, auth_headers):
 
     res = client.get("/api/v1/auth/me", headers=auth_headers(Ghost))
     assert res.status_code == 401
+
+
+# --- profile picture -------------------------------------------------------
+
+AVATAR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+
+
+def test_register_with_avatar(client):
+    res = _register(client, avatar=AVATAR)
+    assert res.status_code == 201
+    assert res.json()["user"]["avatar"] == AVATAR
+
+
+def test_register_rejects_non_image_avatar(client):
+    res = _register(client, avatar="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=")
+    assert res.status_code == 422
+    assert res.json()["code"] == "VALIDATION_ERROR"
+
+
+def test_set_and_delete_own_avatar(client, student, auth_headers):
+    headers = auth_headers(student)
+    res = client.put("/api/v1/auth/me/avatar", json={"avatar": AVATAR}, headers=headers)
+    assert res.status_code == 200
+    assert res.json()["avatar"] == AVATAR
+    assert client.get("/api/v1/auth/me", headers=headers).json()["avatar"] == AVATAR
+
+    res = client.delete("/api/v1/auth/me/avatar", headers=headers)
+    assert res.status_code == 200
+    assert res.json()["avatar"] is None
+
+
+def test_avatar_only_changes_own_user(client, student, other_student, auth_headers):
+    client.put("/api/v1/auth/me/avatar", json={"avatar": AVATAR}, headers=auth_headers(student))
+    assert client.get("/api/v1/auth/me", headers=auth_headers(other_student)).json()["avatar"] is None
+
+
+def test_avatar_too_large(client, student, auth_headers):
+    big = "data:image/png;base64," + "A" * 200_000
+    res = client.put("/api/v1/auth/me/avatar", json={"avatar": big}, headers=auth_headers(student))
+    assert res.status_code == 422
+
+
+def test_avatar_requires_auth(client):
+    assert client.put("/api/v1/auth/me/avatar", json={"avatar": AVATAR}).status_code == 401
+    assert client.delete("/api/v1/auth/me/avatar").status_code == 401

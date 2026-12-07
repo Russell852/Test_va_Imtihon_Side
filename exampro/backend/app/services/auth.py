@@ -35,6 +35,7 @@ def register(session: Session, data: RegisterIn) -> TokenRead:
         password_hash=hash_password(data.password),
         full_name=data.full_name,
         role=role,
+        avatar=data.avatar,
     )
     session.add(user)
     try:
@@ -44,6 +45,15 @@ def register(session: Session, data: RegisterIn) -> TokenRead:
         raise AppError("EMAIL_TAKEN", status=409, detail="Email is already registered") from exc
     session.refresh(user)
     return _token_for(user)
+
+
+def set_avatar(session: Session, user: User, avatar: str | None) -> UserRead:
+    """Set (or with None remove) the acting user's own profile picture."""
+    user.avatar = avatar
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return UserRead.model_validate(user, from_attributes=True)
 
 
 def login(session: Session, data: LoginIn) -> TokenRead:
