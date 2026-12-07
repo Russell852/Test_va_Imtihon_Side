@@ -1,0 +1,60 @@
+# Local development: databases only. The API and the web app run on the host
+# (uvicorn --reload, npm run dev) to save RAM. Full stack in containers: docker-compose.prod.yml.
+name: exampro
+
+x-postgres-healthcheck: &pg-healthcheck
+  test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+  interval: 5s
+  timeout: 3s
+  retries: 10
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-exampro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-exampro}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck: *pg-healthcheck
+
+  # Throwaway database for pytest. Data lives in RAM and is lost on restart.
+  db_test:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-exampro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${TEST_POSTGRES_DB:-exampro_test}
+    ports:
+      - "${TEST_DB_PORT:-5433}:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck: *pg-healthcheck
+
+  # C++ judge worker: takes queued submissions and runs them in exampro-sandbox:1 containers
+  # through the Docker socket. Without it submissions stay "queued" forever.
+  # Build the sandbox image once: docker build -t exampro-sandbox:1 judge/sandbox
+  judge:
+    build:
+      context: .
+      dockerfile: judge/Dockerfile
+    image: exampro-judge:dev
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-exampro}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-exampro}
+      APP_ENV: judge
+      JUDGE_IMAGE: ${JUDGE_IMAGE:-exampro-sandbox:1}
+      JUDGE_CONCURRENCY: ${JUDGE_CONCURRENCY:-2}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    cpus: 1
+    mem_limit: 512m
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
