@@ -22,7 +22,8 @@
 
 .title {
   margin: 0;
-  font-size: var(--font-size-xl);
+  font-size: 1.85rem;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
@@ -31,17 +32,24 @@
   color: var(--color-muted);
 }
 
+/* "← Masalalar": mono, like a path. */
 .back {
   align-self: flex-start;
-  color: var(--color-primary);
-  font-weight: 600;
+  color: var(--color-primary-text);
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
 }
 
 .link {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
   font-size: var(--font-size-sm);
+}
+
+.back:hover,
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .primaryLink,
@@ -55,6 +63,9 @@
   font-size: var(--font-size-sm);
   font-weight: 600;
   white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .primaryLink {
@@ -63,16 +74,17 @@
 }
 
 .primaryLink:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .secondaryLink {
   border: 1px solid var(--color-border);
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .secondaryLink:hover {
-  background: var(--color-primary-soft);
+  background: var(--color-hover);
+  border-color: var(--color-primary);
 }
 
 .tabs {
@@ -85,19 +97,28 @@
   min-height: 40px;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.tabActive {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+.tab:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: var(--color-primary-soft);
+  border-color: transparent;
+  color: var(--color-primary-text);
 }
 
 .rows {
@@ -142,6 +163,29 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Hover: coral border and a small lift. */
+.card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.row {
+  transition: border-color 0.2s ease;
+}
+
+.row:hover {
+  border-color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
 }
 
 .card .primaryLink {
@@ -170,6 +214,7 @@
 .error {
   margin: 0;
   padding: var(--space-3);
+  border: 1px solid var(--color-danger);
   border-radius: var(--radius-control);
   background: var(--color-danger-bg);
   color: var(--color-danger);
@@ -214,8 +259,11 @@
 }
 
 .sampleLabel {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .sampleGrid {
@@ -227,9 +275,10 @@
 .pre {
   margin: var(--space-1) 0 0;
   padding: var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-code-border);
   border-radius: var(--radius-control);
-  background: var(--color-bg);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre;
@@ -260,10 +309,25 @@
   gap: var(--space-3);
 }
 
+/* Judge result: terminal-style block (follows the theme so the verdict badges stay readable). */
 .result {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+}
+
+.result .muted {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.result .testCell {
+  font-family: var(--font-mono);
+  background: var(--color-surface);
 }
 
 .resultTop {
@@ -277,8 +341,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 600;
-  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-text);
 }
 
 .spinner {
@@ -304,8 +369,9 @@
 
 .details summary {
   cursor: pointer;
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  color: var(--color-primary-text);
 }
 
 .testGrid {
@@ -330,7 +396,9 @@
 
 /* tables */
 
+/* relative: also clips absolutely positioned (sr-only) children */
 .tableCard {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -350,7 +418,19 @@
 
 .table th {
   color: var(--color-muted);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--color-hover);
 }
 
 /* test-case editor */
@@ -450,23 +530,35 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-left: var(--space-3);
-  border-left: 4px solid var(--color-primary);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .sectionTitle {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: 0;
   font-size: var(--font-size-lg);
 }
 
-.count {
-  padding: 0 var(--space-2);
+/* Icon box before a section title. */
+.sectionIcon {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: var(--radius-sm);
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-size: 1rem;
+}
+
+.count {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1.8;
 }

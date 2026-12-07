@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Badge from "@/components/Badge/Badge";
 import Button from "@/components/Button/Button";
 import Card from "@/components/Card/Card";
+import Icon from "@/components/Icon/Icon";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
 import QuestionNav from "@/components/QuestionNav/QuestionNav";
 import Timer from "@/components/Timer/Timer";
@@ -124,7 +125,7 @@ ${a.confirmFinish(unanswered)}`
         <div className={styles.headerTop}>
           <div className={styles.headerTitle}>
             <span className={styles.titleIcon} aria-hidden="true">
-              ✎
+              <Icon name={isExam ? "exam" : "test"} />
             </span>
             <div>
               <h1 className={styles.title}>{attempt.title}</h1>

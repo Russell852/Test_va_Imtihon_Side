@@ -41,6 +41,7 @@ export default function PracticeView() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
+          <span className="path-label">{strings.paths.practice}</span>
           <h1 className={styles.title}>{m.title}</h1>
           <p className={styles.subtitle}>{isTeacher ? m.teacherSubtitle : m.studentSubtitle}</p>
         </div>

@@ -7,6 +7,7 @@ import { useAuth } from "@/components/AuthProvider/AuthProvider";
 import Badge, { DIFFICULTY_TONE } from "@/components/Badge/Badge";
 import Button from "@/components/Button/Button";
 import Card from "@/components/Card/Card";
+import Icon from "@/components/Icon/Icon";
 import StateMessage from "@/components/StateMessage/StateMessage";
 import strings from "@/lib/strings.uz";
 import { copyProblem, listProblems } from "@/services/api";
@@ -174,6 +175,7 @@ export default function ProblemsSection({ q = "", difficulty = "" }) {
     <section id="problems" className={styles.section} aria-labelledby="problems-title">
       <header className={styles.sectionHead}>
         <h2 id="problems-title" className={styles.sectionTitle}>
+          <Icon name="code" className={styles.sectionIcon} />
           {strings.practice.problemsTitle}
           {state.status === "ready" && <span className={styles.count}>{state.total}</span>}
         </h2>
