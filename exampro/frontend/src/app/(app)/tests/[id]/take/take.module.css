@@ -5,19 +5,38 @@
   gap: var(--space-4);
 }
 
+/* Test/exam screens sit in a centered column. */
+.page,
+.introPage {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.page {
+  max-width: 920px;
+}
+
 .introPage {
   max-width: 760px;
 }
 
 .back,
 .textLink {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
 .back {
   align-self: flex-start;
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.back:hover,
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .muted {
@@ -35,11 +54,13 @@
 }
 
 .error {
+  border: 1px solid var(--color-danger);
   background: var(--color-danger-bg);
   color: var(--color-danger);
 }
 
 .warningBox {
+  border: 1px solid var(--color-warning);
   background: var(--color-warning-bg);
   color: var(--color-warning);
   font-weight: 600;
@@ -54,7 +75,8 @@
 
 .introTitle {
   margin: 0;
-  font-size: var(--font-size-xl);
+  font-size: 1.85rem;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
@@ -134,10 +156,10 @@
   width: 48px;
   height: 48px;
   flex-shrink: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-sm);
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  font-size: var(--font-size-lg);
+  font-size: 1.35rem;
 }
 
 .title {
@@ -146,11 +168,11 @@
   overflow-wrap: anywhere;
 }
 
+/* One centered column: the question navigator is a row above the question card. */
 .body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-4);
-  align-items: start;
 }
 
 .questionCard {
@@ -167,10 +189,11 @@
 
 .points {
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background: var(--color-bg);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
 }
 
 .fieldset {
@@ -202,10 +225,14 @@
   background: var(--color-surface);
   cursor: pointer;
   overflow-wrap: anywhere;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .option:hover {
   border-color: var(--color-primary);
+  background: var(--color-hover);
 }
 
 .option input {
@@ -228,20 +255,39 @@
 .saveStatus {
   margin: 0;
   min-height: 1.2em;
-  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
   color: var(--color-muted);
   text-align: right;
 }
 
 .navCard {
+  order: -1;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-4);
+}
+
+/* QuestionNav (<nav><ul>) takes the free space between the label and the counter. */
+.navCard > nav {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.navCard > nav > ul {
+  grid-template-columns: repeat(auto-fill, 40px);
 }
 
 .navTitle {
   margin: 0;
-  font-size: var(--font-size-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .actions {
@@ -252,12 +298,6 @@
 
 .finish {
   margin-left: auto;
-}
-
-@media (max-width: 800px) {
-  .body {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 480px) {

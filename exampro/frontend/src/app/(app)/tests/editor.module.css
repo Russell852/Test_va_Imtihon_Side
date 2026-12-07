@@ -9,12 +9,18 @@
 
 .back {
   align-self: flex-start;
-  color: var(--color-primary);
-  font-weight: 600;
+  color: var(--color-primary-text);
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .title {
   margin: 0;
-  font-size: var(--font-size-xl);
+  font-size: 1.85rem;
+  line-height: 1.2;
 }

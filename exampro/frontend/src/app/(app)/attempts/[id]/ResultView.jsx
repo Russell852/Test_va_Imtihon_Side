@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider/AuthProvider";
 import Badge from "@/components/Badge/Badge";
 import Card from "@/components/Card/Card";
+import CountUp from "@/components/CountUp/CountUp";
 import StateMessage from "@/components/StateMessage/StateMessage";
 import { formatDateTime } from "@/lib/format";
 import strings from "@/lib/strings.uz";
@@ -170,12 +171,14 @@ export default function ResultView({ id }) {
         </div>
         <div className={styles.stats}>
           <div className={styles.stat}>
-            <span className={styles.statValue}>{result.percent}%</span>
+            <span className={styles.statValue}>
+              <CountUp value={`${result.percent}%`} />
+            </span>
             <span className={styles.muted}>{r.percent}</span>
           </div>
           <div className={styles.stat}>
             <span className={styles.statValue}>
-              {result.score} / {result.max_score}
+              <CountUp value={`${result.score} / ${result.max_score}`} />
             </span>
             <span className={styles.muted}>{r.score}</span>
           </div>
@@ -196,10 +199,17 @@ export default function ResultView({ id }) {
             <Badge tone={result.status === "expired" ? "warning" : "neutral"}>{r.status[result.status]}</Badge>
           </div>
         </div>
-        {!isTeacher && result.test_id && (
-          <Link href={`/tests/${result.test_id}/take`} className={styles.primaryLink}>
-            ↻ {r.retry}
-          </Link>
+        {!isTeacher && (
+          <div className={styles.actions}>
+            <Link href="/practice" className={styles.primaryLink}>
+              ← {r.toPractice}
+            </Link>
+            {result.test_id && (
+              <Link href={`/tests/${result.test_id}/take`} className={styles.secondaryLink}>
+                ↻ {r.retry}
+              </Link>
+            )}
+          </div>
         )}
         {hidden && <p className={styles.muted}>{r.hiddenNote(formatDateTime(result.answers_visible_at))}</p>}
         {pending > 0 && (

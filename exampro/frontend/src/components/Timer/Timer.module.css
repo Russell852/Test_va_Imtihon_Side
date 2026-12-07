@@ -2,30 +2,38 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-primary-soft);
+  background: var(--color-surface);
   color: var(--color-text);
 }
 
 .icon {
-  font-size: var(--font-size-xl);
-  color: var(--color-primary);
+  display: inline-flex;
+  font-size: var(--font-size-lg);
+  color: var(--color-muted);
 }
 
 .value {
+  font-family: var(--font-mono);
   font-size: var(--font-size-xl);
   font-weight: 700;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .label {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
+/* Last 5 minutes */
 .warning {
-  background: var(--color-warning-bg);
+  border-color: var(--color-warning);
 }
 
 .warning .icon,
@@ -33,7 +41,9 @@
   color: var(--color-warning);
 }
 
+/* Last minute: coral */
 .danger {
+  border-color: var(--color-danger);
   background: var(--color-danger-bg);
 }
 

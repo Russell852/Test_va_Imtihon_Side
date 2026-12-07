@@ -6,6 +6,7 @@ import { useAuth } from "@/components/AuthProvider/AuthProvider";
 import Badge from "@/components/Badge/Badge";
 import Button from "@/components/Button/Button";
 import Card from "@/components/Card/Card";
+import Icon from "@/components/Icon/Icon";
 import StateMessage from "@/components/StateMessage/StateMessage";
 import { formatDateTime } from "@/lib/format";
 import strings from "@/lib/strings.uz";
@@ -165,6 +166,7 @@ export default function ExamsSection() {
     <section id="exams" className={listStyles.section} aria-labelledby="exams-title">
       <header className={listStyles.sectionHead}>
         <h2 id="exams-title" className={listStyles.sectionTitle}>
+          <Icon name="exam" className={listStyles.sectionIcon} />
           {strings.practice.examsTitle}
         </h2>
         {isTeacher && (

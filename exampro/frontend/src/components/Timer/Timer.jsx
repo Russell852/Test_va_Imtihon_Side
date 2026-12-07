@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Icon from "@/components/Icon/Icon";
 import strings from "@/lib/strings.uz";
 import styles from "./Timer.module.css";
 
@@ -46,7 +47,7 @@ export default function Timer({ deadlineAt, offsetMs = 0, onExpire }) {
   return (
     <div className={`${styles.timer} ${tone}`}>
       <span className={styles.icon} aria-hidden="true">
-        ⏱
+        <Icon name="clock" />
       </span>
       <div>
         <div className={styles.value} role="timer" aria-label={strings.attempt.timeLeft}>
