@@ -112,7 +112,7 @@ In an exam, the score of a problem = best `score` among the student's submission
 **Tests**: `GET /tests/{id}/results` (teacher: all attempts on own test, including students outside the group), `POST|GET /tests`, `GET|PUT|DELETE /tests/{id}`, `PUT /tests/{id}/questions`, `POST /tests/{id}/attempts`
 **Exams**: `POST|GET /exams`, `GET|PUT|DELETE /exams/{id}`, `PUT /exams/{id}/items`, `POST /exams/{id}/attempts` (start/resume), `GET /exams/{id}/results` (teacher), `GET /exams/{id}/results/{user_id}`, `POST /exams/{id}/extra-attempts` {user_id} (teacher grants one more attempt)
 **Attempts**: `GET /attempts/{id}`, `PUT /attempts/{id}/answers/{question_id}`, `POST /attempts/{id}/events`, `POST /attempts/{id}/submit`
-**Problems**: `POST|GET /problems`, `GET|PUT|DELETE /problems/{id}`, `PUT /problems/{id}/test-cases`, `POST /problems/{id}/submissions`, `GET /submissions/{id}`
+**Problems**: `POST|GET /problems`, `GET|PUT|DELETE /problems/{id}`, `PUT /problems/{id}/test-cases`, `POST /problems/{id}/submissions`, `GET /submissions/{id}`, `POST /submissions/{id}/cancel`
 **Dashboards**: `GET /dashboard/student`, `GET /dashboard/teacher`, `GET /results/me` (history + dynamics), `GET /groups/{id}/analytics`
 
 ## 6. Key flow: taking an exam
@@ -140,12 +140,26 @@ sequenceDiagram
 - **Teacher**: total tests, total exams, total students (distinct members of own groups), active exams (published and now between starts_at and ends_at).
 - **Next exam countdown**: nearest published exam of the student's groups with `starts_at` in the future.
 
+Implementation notes (stage 5, `services/dashboard.py`):
+- "Finished" = status `submitted` or `expired` (time ran out: graded at `deadline_at`). Both exams and practice tests count.
+- Practice tests have no pass mark: "O'tganlar" uses 60% for them (`DEFAULT_PASS_PERCENT`), the exam's own `pass_percent` for exams.
+- Percents come from `attempts.score / max_score`, which already include C++ problem points (best counted submission, created before `deadline_at`; regraded when a late verdict arrives).
+- Months for dynamics are calendar months in Asia/Tashkent (UTC+5), last 6 months.
+- Group analytics use the counted (best) attempt per student and exam; students who left the group but wrote its exam are still listed (decision 3).
+- The countdown uses `server_now` from the API (offset to the client clock), never the client clock alone.
+
 ## 8. Decisions (confirmed by the team lead, 2026-12-05)
 1. **Practice tests**: correct answers and explanations are shown only after the test is finished.
 2. **Retakes**: a teacher can grant a student an extra exam attempt (`exam_extra_attempts`). Grade used for the exam result: the **best** attempt by default (change in one place: `services/exams.final_attempt`). Extra attempts are still bound by the exam window and `ends_at`.
 3. **Teacher visibility**: a teacher sees results of every test, exam and problem they created, including attempts by students outside their groups (via the public bank).
 4. **Judge hosting**: the judge worker runs on the **same server** as the API. See section 9 for the required hardening.
 5. **Dark mode**: required, light and dark themes (see `frontend/CLAUDE.md`).
+
+Stage 4 (C++ problems), confirmed by the team lead on 2026-12-06:
+6. **Exam end**: at `deadline_at` saved answers and submissions stay as they are and the result is computed; nothing new is accepted after it. A submission created before `deadline_at` that is still being judged is finished and then counted (the result shows "tekshirilmoqda" until then).
+7. **Changing answers**: MCQ answers can change until the attempt is submitted or time runs out. Every problem submission is judged; the student may resubmit any number of times, after both an accepted and a failed verdict. Problem score = best submission.
+8. **One active submission per student**: a new submission is refused while the student's previous one is `queued`/`running` (`SUBMISSION_IN_PROGRESS`). The judge stops a run at the time limit; the student can also cancel their own running submission (`POST /submissions/{id}/cancel`, verdict `cancelled`, not scored) and submit a fixed version.
+9. **OOP problems are postponed to v2**: stage 4 is plain stdin/stdout C++ only; no `main()` harness templates and no `docs/problem-format.md`.
 
 ## 9. Same-server judge: hardening checklist
 Running untrusted C++ next to the API and DB is acceptable for an MVP only with these measures:
@@ -154,6 +168,11 @@ Running untrusted C++ next to the API and DB is acceptable for an MVP only with 
 - Limit judge concurrency (e.g. 2 parallel runs) and give the `judge` service a CPU/memory cap in Compose so a busy exam cannot starve the API or the DB.
 - The DB is not reachable from sandbox containers (separate Docker network, no shared volumes).
 - Later, if load grows: move `judge` to its own VM; nothing else changes because it only talks to PostgreSQL.
+
+Status (verified 2026-12-06 with `docker inspect` on a live sandbox and the judge tests):
+- OK: `api` has no Docker socket and runs as non-root; sandboxes run with `--network none`, read-only root, uid 10001, `--cap-drop ALL`, `no-new-privileges`, pids 64, memory = max(512, limit)+64 MB with no swap, 1 CPU, no mounts (tmpfs only); `judge` service capped at 1 CPU / 512 MB.
+- Fixed: `JUDGE_CONCURRENCY` is validated to 1..4; in `docker-compose.prod.yml` the `db` port is no longer published on the host.
+- Open: the worker still mounts the root Docker socket (rootless Docker on the server is the recommended fix); sandboxes run outside the `judge` service's cgroup, so the host must have room for `JUDGE_CONCURRENCY` x (1 CPU, 576 MB) on top of `judge`.
 
 ## 10. Implementation order (matches MVP stages)
 1. `users`, `groups`, `group_members` + auth

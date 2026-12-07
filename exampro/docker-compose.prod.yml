@@ -1,0 +1,60 @@
+# API and web in containers. Not used for local development.
+# Layered on top of docker-compose.yml (which provides "db"):
+#   docker build -t exampro-sandbox:1 judge/sandbox          (C++ sandbox image, once per change)
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build db api judge web
+# Naming the services leaves out db_test, which only pytest needs.
+
+services:
+  # Production: the database is reachable only inside the Compose network (api, judge),
+  # never on a host port. !reset drops the dev port mapping from docker-compose.yml.
+  db:
+    ports: !reset []
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-exampro}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-exampro}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      JWT_EXPIRE_HOURS: ${JWT_EXPIRE_HOURS:-12}
+      TEACHER_SIGNUP_CODE: ${TEACHER_SIGNUP_CODE:-}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+
+  # C++ judge worker. The ONLY service that can reach Docker (the api never mounts the
+  # socket). Sandboxes are sibling containers with --network none, so they cannot reach
+  # the db. Rules: docs/architecture.md section 9, skill code-judge-sandbox.
+  judge:
+    build:
+      context: .
+      dockerfile: judge/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-exampro}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-exampro}
+      APP_ENV: judge
+      JUDGE_IMAGE: ${JUDGE_IMAGE:-exampro-sandbox:1}
+      JUDGE_CONCURRENCY: ${JUDGE_CONCURRENCY:-2}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    # Caps the worker itself; each sandbox has its own memory/CPU/pids limits.
+    cpus: 1
+    mem_limit: 512m
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started

@@ -1,0 +1,20 @@
+#!/bin/bash
+# Runs /work/main once inside the sandbox container.
+#   run-test <cpu_limit_seconds> <wall_limit_seconds>
+# stdin: the test input.  stdout: the program output (at most 1 MB).
+# stderr: a line "STATS <exit_code> <user_s> <sys_s> <wall_s> <max_rss_kb>",
+#         or no STATS line if the wall-clock limit killed the run.
+set -u
+cpu="$1"
+wall="$2"
+rm -f /work/out /work/stats /work/code
+cat > /work/in
+# timeout (KILL) signals its whole process group: GNU time and the program.
+timeout -s KILL "$wall" /usr/bin/time -q -f '%U %S %e %M' -o /work/stats \
+    bash -c 'ulimit -t '"$cpu"'; ulimit -f 1024; ulimit -s 262144 2>/dev/null
+             /work/main < /work/in > /work/out 2>/dev/null; echo $? > /work/code' 2>/dev/null
+if [ -s /work/stats ] && [ -s /work/code ]; then
+    echo "STATS $(cat /work/code) $(tail -n 1 /work/stats)" >&2
+fi
+cat /work/out 2>/dev/null
+exit 0
