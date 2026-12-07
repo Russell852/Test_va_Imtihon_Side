@@ -11,11 +11,14 @@
   font-size: var(--font-size-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .button:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -23,32 +26,37 @@
   width: 100%;
 }
 
+/* Coral fill, Navy text (white on coral is not readable enough). */
 .primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
 }
 
 .primary:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
+/* Transparent with a border. */
 .secondary {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-}
-
-.secondary:hover:not(:disabled) {
-  border-color: var(--color-primary);
-}
-
-.ghost {
   background: transparent;
   color: var(--color-text);
   border-color: var(--color-border);
 }
 
+.secondary:hover:not(:disabled) {
+  background: var(--color-hover);
+  border-color: var(--color-primary);
+}
+
+/* Text-only, quietest action. */
+.ghost {
+  background: transparent;
+  color: var(--color-muted);
+}
+
 .ghost:hover:not(:disabled) {
-  background: var(--color-primary-soft);
+  background: var(--color-hover);
+  color: var(--color-text);
 }
 
 .spinner {

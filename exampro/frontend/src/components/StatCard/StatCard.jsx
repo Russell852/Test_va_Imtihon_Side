@@ -1,3 +1,4 @@
+import CountUp from "@/components/CountUp/CountUp";
 import styles from "./StatCard.module.css";
 
 // Simple line icons (24x24), drawn with currentColor so they follow the theme.
@@ -22,7 +23,9 @@ export default function StatCard({ icon = "chart", tone = "primary", value, labe
         </svg>
       </span>
       <div className={styles.text}>
-        <span className={styles.value}>{value}</span>
+        <span className={styles.value}>
+          <CountUp value={value} />
+        </span>
         <span className={styles.label}>{label}</span>
       </div>
     </div>

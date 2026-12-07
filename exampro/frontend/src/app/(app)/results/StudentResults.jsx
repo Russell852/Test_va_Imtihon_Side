@@ -64,6 +64,7 @@ export default function StudentResults() {
 
   const header = (
     <header>
+      <span className="path-label">{strings.paths.results}</span>
       <h1 className={styles.title}>{t.title}</h1>
       <p className={home.muted}>{t.subtitle}</p>
     </header>

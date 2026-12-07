@@ -5,8 +5,9 @@
 }
 
 .title {
-  margin: 0;
-  font-size: var(--font-size-xl);
+  margin: var(--space-2) 0 0;
+  font-size: 2rem;
+  line-height: 1.15;
 }
 
 .subtitle {
@@ -15,7 +16,7 @@
 }
 
 .sectionTitle {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-4);
   font-size: var(--font-size-lg);
 }
 
@@ -39,6 +40,7 @@
 .notice {
   margin: 0;
   padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-success);
   border-radius: var(--radius-control);
   background: var(--color-success-bg);
   color: var(--color-success);
@@ -58,6 +60,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.groupCard:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groupCard:hover {
+    transform: none;
+  }
 }
 
 .groupName {
@@ -72,25 +88,31 @@
   font-size: var(--font-size-sm);
 }
 
+/* Invite code: mono, on a dashed "ticket". */
 .codeBox {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3);
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-primary-soft);
+  background: var(--color-bg);
 }
 
 .codeLabel {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
 .code {
+  font-family: var(--font-mono);
   font-size: var(--font-size-lg);
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .codeActions {
@@ -100,11 +122,12 @@
 }
 
 .link {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
   font-size: var(--font-size-sm);
 }
 
 .link:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }

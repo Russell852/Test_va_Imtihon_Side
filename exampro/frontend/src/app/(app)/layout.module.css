@@ -1,5 +1,48 @@
 .main {
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+/* Page blocks appear one after another (once, when the page mounts). Opacity +
+   a small rise only; ends at transform: none so sticky blocks keep working. */
+.main > * > * {
+  animation: rise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.main > * > *:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.main > * > *:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.main > * > *:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.main > * > *:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+.main > * > *:nth-child(n + 6) {
+  animation-delay: 0.25s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main > * > * {
+    animation: none;
+  }
 }

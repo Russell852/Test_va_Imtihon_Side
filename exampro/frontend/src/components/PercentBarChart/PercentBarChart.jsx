@@ -45,7 +45,7 @@ export default function PercentBarChart({ data, ariaLabel }) {
             axisLine={false}
           />
           <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--color-primary-soft)" }} />
-          <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={48} isAnimationActive={false}>
+          <Bar dataKey="value" radius={[3, 3, 0, 0]} maxBarSize={48} isAnimationActive={false}>
             {data.map((d) => (
               <Cell key={d.key} fill={color(d.value)} />
             ))}

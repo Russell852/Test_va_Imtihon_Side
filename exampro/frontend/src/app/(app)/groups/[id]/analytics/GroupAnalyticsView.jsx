@@ -29,7 +29,7 @@ function tone(value) {
 // Percent badge; no value yet -> a plain dash.
 function PercentBadge({ value }) {
   if (value === null || value === undefined) return <span className={home.muted}>—</span>;
-  return <PercentBadge value={value} />;
+  return <Badge tone={tone(value)}>{pct(value)}</Badge>;
 }
 
 function ExamsTable({ exams }) {

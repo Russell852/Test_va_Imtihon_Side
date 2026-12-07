@@ -7,6 +7,7 @@
 .label {
   font-size: var(--font-size-sm);
   font-weight: 600;
+  color: var(--color-text);
 }
 
 .input {
@@ -17,16 +18,29 @@
   background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .input::placeholder {
   color: var(--color-muted);
 }
 
-.input:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 0;
-  border-color: transparent;
+.input:hover:not(:disabled) {
+  border-color: var(--color-muted);
+}
+
+/* Coral line on focus (mouse and keyboard). */
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .hint {

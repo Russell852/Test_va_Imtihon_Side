@@ -6,21 +6,48 @@
 
 .track {
   flex: 1;
+  display: flex;
+  gap: 3px;
   height: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-soft);
-  overflow: hidden;
 }
 
-.fill {
-  height: 100%;
-  border-radius: inherit;
+.segment {
+  position: relative;
+  flex: 1;
+  min-width: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+/* Coral layer that grows from the left when a segment becomes filled;
+   on first paint the filled segments light up one after another. */
+.filled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--color-primary);
-  transition: width 0.2s ease;
+  transform-origin: left center;
+  animation: fill 0.35s ease-out both;
+  animation-delay: min(calc(var(--i) * 30ms), 300ms);
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filled::after {
+    animation: none;
+  }
 }
 
 .label {
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--color-muted);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }

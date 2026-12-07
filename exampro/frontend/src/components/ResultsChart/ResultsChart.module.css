@@ -3,12 +3,23 @@
   height: 240px;
 }
 
+/* Axis numbers and months in mono, like the other labels. */
+.chart :global(.recharts-cartesian-axis-tick text) {
+  font-family: var(--font-mono);
+}
+
 .empty {
   margin: 0;
   padding: var(--space-5) 0;
   text-align: center;
   color: var(--color-muted);
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
+}
+
+.empty::before {
+  content: "$ ";
+  color: var(--color-primary-text);
 }
 
 .tooltip {
@@ -19,9 +30,12 @@
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
+}
+
+.tooltip strong {
+  font-family: var(--font-mono);
 }
 
 .tooltip span {

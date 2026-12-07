@@ -55,7 +55,7 @@ export default function ResultsChart({ dynamics }) {
             dataKey="average_percent"
             name={ch.average}
             stroke="var(--color-primary)"
-            strokeWidth={3}
+            strokeWidth={2}
             dot={{ r: 4, fill: "var(--color-primary)", stroke: "var(--color-surface)", strokeWidth: 2 }}
             activeDot={{ r: 6 }}
             connectNulls

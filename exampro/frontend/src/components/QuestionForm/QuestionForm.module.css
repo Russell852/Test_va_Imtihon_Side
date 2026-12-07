@@ -33,6 +33,11 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-bg);
+  transition: border-color 0.15s ease;
+}
+
+.option:focus-within {
+  border-color: var(--color-primary);
 }
 
 .correct {
@@ -70,7 +75,7 @@
   height: 36px;
   flex-shrink: 0;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-muted);
   font-size: var(--font-size-lg);
@@ -96,6 +101,7 @@
 .error {
   margin: 0;
   padding: var(--space-3);
+  border: 1px solid var(--color-danger);
   border-radius: var(--radius-control);
   background: var(--color-danger-bg);
   color: var(--color-danger);

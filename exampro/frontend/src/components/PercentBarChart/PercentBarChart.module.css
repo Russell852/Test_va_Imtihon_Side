@@ -3,6 +3,10 @@
   height: 240px;
 }
 
+.chart :global(.recharts-cartesian-axis-tick text) {
+  font-family: var(--font-mono);
+}
+
 .tooltip {
   display: flex;
   flex-direction: column;
@@ -11,9 +15,12 @@
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
+}
+
+.tooltip strong {
+  font-family: var(--font-mono);
 }
 
 .tooltip span {
