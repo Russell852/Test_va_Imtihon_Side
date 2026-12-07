@@ -14,7 +14,7 @@ body {
 
 body {
   min-height: 100vh;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--font-size-md);
@@ -22,9 +22,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--color-primary-soft);
 }
 
 :focus-visible {
@@ -43,4 +61,55 @@ a {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---- Design utilities (used from JSX as plain class names) ---- */
+
+/* Section label: SO'NGGI NATIJALAR */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Page path above a title: ~/bosh sahifa */
+.path-label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-text);
+}
+
+/* Corner brackets on main cards: coral top-left, muted bottom-right.
+   Uses ::before / ::after, so do not combine with an element that already draws them. */
+.corner-brackets {
+  position: relative;
+}
+
+.corner-brackets::before,
+.corner-brackets::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.corner-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--color-primary);
+  border-left: 2px solid var(--color-primary);
+  border-top-left-radius: var(--radius-card);
+}
+
+.corner-brackets::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--color-muted);
+  border-bottom: 2px solid var(--color-muted);
+  border-bottom-right-radius: var(--radius-card);
+  opacity: 0.6;
 }

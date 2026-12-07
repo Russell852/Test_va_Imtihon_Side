@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import AppBackground from "@/components/AppBackground/AppBackground";
 import AuthProvider, { GuestRedirect } from "@/components/AuthProvider/AuthProvider";
 import TopNav from "@/components/TopNav/TopNav";
 import styles from "./layout.module.css";
@@ -10,6 +11,7 @@ export default function AppLayout({ children }) {
   return (
     <AuthProvider>
       <Suspense fallback={null}>
+        <AppBackground />
         <GuestRedirect />
         <TopNav />
       </Suspense>

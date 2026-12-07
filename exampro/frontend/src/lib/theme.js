@@ -1,11 +1,13 @@
 // Theme preference: "light" | "dark" | "system", stored in localStorage key "theme".
+// Nothing saved yet -> dark (the main theme of the design).
 export const THEME_KEY = "theme";
 export const THEMES = ["light", "dark", "system"];
+export const DEFAULT_THEME = "dark";
 const EVENT = "exampro:theme";
 
 export function readTheme() {
   const value = window.localStorage.getItem(THEME_KEY);
-  return THEMES.includes(value) ? value : "system";
+  return THEMES.includes(value) ? value : DEFAULT_THEME;
 }
 
 function resolve(pref) {
@@ -40,4 +42,4 @@ export function subscribeTheme(callback) {
 }
 
 // Runs inline in <head> before first paint (no flash). Must stay self-contained.
-export const themeInitScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}");if(p!=="light"&&p!=="dark"){p=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=p}catch(e){document.documentElement.dataset.theme="light"}})();`;
+export const themeInitScript = `(function(){try{var p=localStorage.getItem("${THEME_KEY}");if(p==="system"){p=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}else if(p!=="light"&&p!=="dark"){p="${DEFAULT_THEME}"}document.documentElement.dataset.theme=p}catch(e){document.documentElement.dataset.theme="${DEFAULT_THEME}"}})();`;

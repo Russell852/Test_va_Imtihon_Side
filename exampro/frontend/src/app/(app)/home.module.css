@@ -12,10 +12,16 @@
 }
 
 .link {
-  color: var(--color-primary);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  color: var(--color-primary-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
   white-space: nowrap;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .primaryButton {
@@ -30,22 +36,22 @@
   font-size: var(--font-size-sm);
   font-weight: 600;
   white-space: nowrap;
+  transition: background-color 0.15s ease;
 }
 
 .primaryButton:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 /* --- hero ------------------------------------------------------------------ */
 
+/* Teacher Bosh sahifa. Flat surface + corner brackets (Card brackets), no gradient. */
 .hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
-  overflow: hidden;
-  background: linear-gradient(120deg, var(--color-surface) 55%, var(--color-primary-soft));
 }
 
 .heroText {
@@ -58,107 +64,17 @@
 
 .heroTitle {
   margin: 0;
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: 2.25rem;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
-.heroSide {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 220px;
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-}
-
-.sideTitle {
-  margin: 0;
-  font-size: var(--font-size-md);
-}
-
-.groupList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.groupList li {
-  display: flex;
-  flex-direction: column;
-}
-
-.groupName {
-  font-weight: 600;
-}
-
-/* Drawn scene in the hero (components/Illustration), as in Dizayn.png. */
+/* Drawn scene in the hero (components/Illustration). */
 .heroArt {
-  flex: 0 1 340px;
-  width: 340px;
-  min-width: 240px;
+  flex: 0 1 320px;
+  width: 320px;
+  min-width: 220px;
   margin: calc(-1 * var(--space-3)) 0;
-}
-
-/* --- next exam banner ------------------------------------------------------- */
-
-.banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  background: linear-gradient(110deg, var(--color-primary-dark), var(--color-primary));
-  color: var(--color-on-primary);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-}
-
-.bannerArt {
-  height: auto;
-  flex: none;
-  width: 92px;
-  margin: calc(-1 * var(--space-2)) 0;
-}
-
-.bannerMain {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.bannerKicker {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  opacity: 0.9;
-}
-
-.bannerTitle {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  overflow-wrap: anywhere;
-}
-
-.bannerMeta {
-  font-size: var(--font-size-sm);
-  opacity: 0.9;
-}
-
-.bannerButton {
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-surface);
-  color: var(--color-primary);
-  border-radius: var(--radius-control);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 /* --- cards and lists ---------------------------------------------------------- */
@@ -167,6 +83,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-4);
+}
+
+/* 4 cards: 2 + 2 on tablets instead of 3 + 1 */
+@media (min-width: 481px) and (max-width: 960px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .twoCols {
@@ -184,8 +107,9 @@
 }
 
 .sectionTitle {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-4);
   font-size: var(--font-size-lg);
+  line-height: 1.3;
 }
 
 .sectionHead .sectionTitle {
@@ -208,6 +132,10 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.listRow:hover .listTitle {
+  color: var(--color-primary-text);
+}
+
 .listRow:last-child {
   border-bottom: none;
 }
@@ -226,34 +154,29 @@
 }
 
 a.listTitle:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .percent {
+  font-family: var(--font-mono);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 860px) {
+  /* width, not max-width: Illustration's own max-width: 100% would win by stylesheet order */
   .heroArt {
     order: -1;
-    flex-basis: 100%;
-    max-width: 320px;
+    flex: 0 0 auto;
+    width: min(100%, 260px);
+    min-width: 0;
     margin: 0 auto;
   }
 }
 
 @media (max-width: 600px) {
-  .bannerArt {
-    width: 64px;
-  }
-
   .heroTitle {
     font-size: var(--font-size-xl);
-  }
-
-  .banner {
-    padding: var(--space-5);
   }
 
   .listRow {

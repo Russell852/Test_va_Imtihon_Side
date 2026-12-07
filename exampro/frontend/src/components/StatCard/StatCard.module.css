@@ -5,8 +5,8 @@
   min-width: 0;
   padding: var(--space-4);
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
 }
 
 .icon {
@@ -14,14 +14,14 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
 }
 
 .icon svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -52,15 +52,23 @@
 .text {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
+/* Numbers in mono, like the sample. */
 .value {
+  font-family: var(--font-mono);
   font-size: var(--font-size-lg);
   font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .label {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }

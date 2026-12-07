@@ -1,6 +1,7 @@
 .title {
-  margin: 0;
-  font-size: var(--font-size-xl);
+  margin: var(--space-2) 0 0;
+  font-size: 2rem;
+  line-height: 1.15;
 }
 
 .tableCard {
@@ -20,12 +21,14 @@
   margin: 0;
 }
 
+/* Segmented filter: Barchasi / Imtihonlar / Testlar */
 .filters {
   display: inline-flex;
-  gap: var(--space-1);
-  padding: var(--space-1);
+  gap: 2px;
+  padding: 3px;
   background: var(--color-bg);
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
 }
 
 .filter {
@@ -33,19 +36,30 @@
   background: transparent;
   color: var(--color-muted);
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 4px;
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.filterActive {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+.filter:hover {
+  color: var(--color-text);
 }
 
+.filterActive,
+.filterActive:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+}
+
+/* position: relative so absolutely positioned children (sr-only text in a header
+   cell) are clipped too; otherwise they widen the whole page on phones. */
 .scroll {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -65,7 +79,19 @@
 
 .table th {
   color: var(--color-muted);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--color-hover);
 }
 
 .name {
@@ -75,6 +101,7 @@
 }
 
 .percent {
+  font-family: var(--font-mono);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

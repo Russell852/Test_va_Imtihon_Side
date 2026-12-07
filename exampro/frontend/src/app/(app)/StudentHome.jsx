@@ -2,38 +2,97 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Avatar from "@/components/Avatar/Avatar";
 import Card from "@/components/Card/Card";
+import CountUp from "@/components/CountUp/CountUp";
 import Countdown from "@/components/Countdown/Countdown";
-import { AlarmClock, StudentScene } from "@/components/Illustration/Illustration";
-import ResultsChart from "@/components/ResultsChart/ResultsChart";
 import StateMessage from "@/components/StateMessage/StateMessage";
 import { formatDateTime } from "@/lib/format";
 import strings from "@/lib/strings.uz";
 import { getStudentDashboard, listGroups } from "@/services/api";
+import HomePractice from "./HomePractice";
 import RecentResults from "./RecentResults";
-import StatsRow from "./StatsRow";
-import styles from "./home.module.css";
+import { pct } from "./StatsRow";
+import styles from "./student-home.module.css";
 
 const h = strings.home;
+const s = strings.stats;
 
-function ExamBanner({ exam, offsetMs, onStart }) {
+// "Talaba · balocha +2": first group, the rest as a number. Opens the Guruhlar page.
+function GroupLine({ groups }) {
+  if (groups.length === 0) {
+    return (
+      <Link href="/groups" className={styles.groupLink}>
+        {strings.roles.student} · {h.joinGroup} →
+      </Link>
+    );
+  }
   return (
-    <section className={styles.banner} aria-labelledby="next-exam-title">
-      <AlarmClock className={styles.bannerArt} />
-      <div className={styles.bannerMain}>
-        <span className={styles.bannerKicker}>{h.nextExam}</span>
-        <h2 id="next-exam-title" className={styles.bannerTitle}>
-          {exam.title}
-        </h2>
-        <span className={styles.bannerMeta}>
-          {formatDateTime(exam.starts_at)} • {h.examMeta(exam.duration_minutes, exam.question_count)} • {exam.group_name}
-        </span>
+    <Link href="/groups" className={styles.groupLink} title={h.groupsLink}>
+      {strings.roles.student} · {groups[0].name}
+      {groups.length > 1 && <span className={styles.groupMore}>{h.groupMore(groups.length - 1)}</span>}
+    </Link>
+  );
+}
+
+// Bottom of the profile card: the nearest scheduled exam with a server-clock countdown.
+function NextExam({ exam, offsetMs, onStart }) {
+  if (!exam) {
+    return (
+      <div className={styles.nextExam}>
+        <h3 className="mono-label">{h.nextExam}</h3>
+        <p className={styles.muted}>{h.noNextExam}</p>
       </div>
-      <Countdown targetAt={exam.starts_at} offsetMs={offsetMs} onDone={onStart} />
-      <Link href="/practice#exams" className={styles.bannerButton}>
+    );
+  }
+  return (
+    <div className={styles.nextExam}>
+      <h3 className="mono-label">{h.nextExam}</h3>
+      <div className={styles.nextExamBody}>
+        <div className={styles.nextExamMain}>
+          <span className={styles.nextExamTitle}>{exam.title}</span>
+          <span className={styles.muted}>
+            {formatDateTime(exam.starts_at)} • {h.examMeta(exam.duration_minutes, exam.question_count)} •{" "}
+            {exam.group_name}
+          </span>
+        </div>
+        <Countdown targetAt={exam.starts_at} offsetMs={offsetMs} onDone={onStart} />
+      </div>
+      <Link href="/practice#exams" className={styles.link}>
         {h.viewExam} →
       </Link>
-    </section>
+    </div>
+  );
+}
+
+function ProfileCard({ user, groups, stats, nextExam, offsetMs, onStart }) {
+  const cells = [
+    [s.completed, stats.completed],
+    [s.average, pct(stats.average_percent), true],
+    [s.passed, pct(stats.passed_percent)],
+    [s.best, pct(stats.best_percent)],
+  ];
+  return (
+    <Card brackets className={styles.profile}>
+      <div className={styles.profileTop}>
+        <Avatar name={user.full_name} src={user.avatar} className={styles.avatar} />
+        <div className={styles.profileName}>
+          <h2 className={styles.name}>{user.full_name}</h2>
+          <GroupLine groups={groups} />
+        </div>
+      </div>
+      <dl className={styles.stats}>
+        {cells.map(([label, value, accent]) => (
+          <div key={label} className={styles.stat}>
+            <dt className="mono-label">{label}</dt>
+            <dd className={accent ? `${styles.statValue} ${styles.accent}` : styles.statValue}>
+              <CountUp value={value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <NextExam key={nextExam?.id} exam={nextExam} offsetMs={offsetMs} onStart={onStart} />
+    </Card>
   );
 }
 
@@ -64,119 +123,84 @@ export default function StudentHome({ user }) {
     setTimeout(load, 1500);
   }, [load]);
 
-  const hero = (
-    <Card className={styles.hero}>
-      <div className={styles.heroText}>
-        <h1 className={styles.heroTitle}>{h.welcome(user.full_name.split(" ")[0])}</h1>
+  const header = (
+    <header className={styles.header}>
+      <div className={styles.headText}>
+        <span className="path-label">{h.path}</span>
+        <h1 className={styles.title}>{h.welcome(user.full_name.split(" ")[0])}</h1>
         <p className={styles.muted}>{h.studentSubtitle}</p>
-        <Link href="/practice#exams" className={styles.primaryButton}>
-          {h.viewExams} →
-        </Link>
       </div>
-      <StudentScene className={styles.heroArt} />
-      {state.status === "ready" && (
-        <div className={styles.heroSide}>
-          <h2 className={styles.sideTitle}>{h.myGroups}</h2>
-          {state.groups.length === 0 ? (
-            <>
-              <p className={styles.muted}>{h.noGroups}</p>
-              <Link href="/groups" className={styles.link}>
-                {h.joinGroup} →
-              </Link>
-            </>
-          ) : (
-            <ul className={styles.groupList}>
-              {state.groups.map((g) => (
-                <li key={g.id}>
-                  <span className={styles.groupName}>{g.name}</span>
-                  <span className={styles.muted}>
-                    {strings.groups.memberCount(g.member_count)} • {g.owner_name}
-                  </span>
+      <Link href="/practice#exams" className={styles.cta}>
+        {h.viewExams} →
+      </Link>
+    </header>
+  );
+
+  let main;
+  if (state.status === "loading") main = <StateMessage kind="loading" />;
+  else if (state.status === "error") main = <StateMessage kind="error" text={state.error.message} onRetry={load} />;
+  else {
+    const { data, offsetMs, groups } = state;
+    main = (
+      <>
+        {data.open_exams.length > 0 && (
+          <Card className={styles.openExams}>
+            <h2 className="mono-label">{h.openExams}</h2>
+            <ul className={styles.openList}>
+              {data.open_exams.map((exam) => (
+                <li key={exam.id} className={styles.openRow}>
+                  <div className={styles.openMain}>
+                    <span className={styles.openTitle}>{exam.title}</span>
+                    <span className={styles.muted}>
+                      {exam.group_name} • {h.openUntil(formatDateTime(exam.ends_at))}
+                    </span>
+                  </div>
+                  <Link href={`/exams/${exam.id}/take`} className={styles.cta}>
+                    {h.startExam} →
+                  </Link>
                 </li>
               ))}
             </ul>
-          )}
+          </Card>
+        )}
+
+        <div className={styles.mainRow}>
+          <ProfileCard
+            user={user}
+            groups={groups}
+            stats={data.stats}
+            nextExam={data.next_exam}
+            offsetMs={offsetMs}
+            onStart={reloadSoon}
+          />
+          <Card brackets className={styles.recent}>
+            <div className={styles.sectionHead}>
+              <h2 className="mono-label">{h.recent}</h2>
+              <Link href="/results" className={styles.link}>
+                {h.all} →
+              </Link>
+            </div>
+            {data.recent.length === 0 ? (
+              <StateMessage kind="empty" text={h.recentEmpty}>
+                <Link href="/practice#tests" className={styles.link}>
+                  {h.startPractice} →
+                </Link>
+              </StateMessage>
+            ) : (
+              <RecentResults rows={data.recent} />
+            )}
+          </Card>
         </div>
-      )}
-    </Card>
-  );
-
-  if (state.status === "loading") {
-    return (
-      <div className={styles.page}>
-        {hero}
-        <StateMessage kind="loading" />
-      </div>
-    );
-  }
-  if (state.status === "error") {
-    return (
-      <div className={styles.page}>
-        {hero}
-        <StateMessage kind="error" text={state.error.message} onRetry={load} />
-      </div>
+      </>
     );
   }
 
-  const { data, offsetMs } = state;
   return (
     <div className={styles.page}>
-      {hero}
-
-      {data.open_exams.length > 0 && (
-        <Card>
-          <h2 className={styles.sectionTitle}>{h.openExams}</h2>
-          <ul className={styles.list}>
-            {data.open_exams.map((exam) => (
-              <li key={exam.id} className={styles.listRow}>
-                <div className={styles.listMain}>
-                  <span className={styles.listTitle}>{exam.title}</span>
-                  <span className={styles.muted}>
-                    {exam.group_name} • {h.openUntil(formatDateTime(exam.ends_at))}
-                  </span>
-                </div>
-                <Link href={`/exams/${exam.id}/take`} className={styles.primaryButton}>
-                  {h.startExam} →
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-
-      {data.next_exam ? (
-        <ExamBanner key={data.next_exam.id} exam={data.next_exam} offsetMs={offsetMs} onStart={reloadSoon} />
-      ) : (
-        <Card>
-          <p className={styles.muted}>{h.noNextExam}</p>
-        </Card>
-      )}
-
-      <StatsRow stats={data.stats} />
-
-      <div className={styles.twoCols}>
-        <Card>
-          <h2 className={styles.sectionTitle}>{strings.chart.dynamicsTitle}</h2>
-          <ResultsChart dynamics={data.dynamics} />
-        </Card>
-        <Card>
-          <div className={styles.sectionHead}>
-            <h2 className={styles.sectionTitle}>{h.recent}</h2>
-            <Link href="/results" className={styles.link}>
-              {h.all} →
-            </Link>
-          </div>
-          {data.recent.length === 0 ? (
-            <StateMessage kind="empty" text={h.recentEmpty}>
-              <Link href="/practice#tests" className={styles.link}>
-                {h.startPractice} →
-              </Link>
-            </StateMessage>
-          ) : (
-            <RecentResults rows={data.recent} />
-          )}
-        </Card>
-      </div>
+      {header}
+      {main}
+      {/* Loads on its own: a practice list error does not hide the dashboard. */}
+      <HomePractice />
     </div>
   );
 }

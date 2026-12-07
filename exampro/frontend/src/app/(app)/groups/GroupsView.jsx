@@ -187,6 +187,7 @@ export default function GroupsView() {
   return (
     <div className={styles.page}>
       <header>
+        <span className="path-label">{strings.paths.groups}</span>
         <h1 className={styles.title}>{t.title}</h1>
         <p className={styles.subtitle}>{isTeacher ? t.teacherSubtitle : t.studentSubtitle}</p>
       </header>

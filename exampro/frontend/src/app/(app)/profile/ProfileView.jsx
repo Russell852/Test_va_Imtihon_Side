@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider/AuthProvider";
+import Avatar from "@/components/Avatar/Avatar";
+import AvatarPicker from "@/components/AvatarPicker/AvatarPicker";
 import Card from "@/components/Card/Card";
 import StateMessage from "@/components/StateMessage/StateMessage";
 import { formatDate } from "@/lib/format";
 import strings from "@/lib/strings.uz";
-import { getStudentDashboard, listGroups } from "@/services/api";
+import { deleteAvatar, getStudentDashboard, listGroups, setAvatar } from "@/services/api";
 import StatsRow from "../StatsRow";
 import home from "../home.module.css";
 import styles from "./profile.module.css";
@@ -16,8 +18,9 @@ const p = strings.profile;
 
 // Own account, groups and (students) a short results summary.
 export default function ProfileView() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const isStudent = user.role === "student";
+  const [savingAvatar, setSavingAvatar] = useState(false);
   const [state, setState] = useState({ status: "loading", groups: [], stats: null, error: null });
 
   const load = useCallback(() => {
@@ -32,12 +35,21 @@ export default function ProfileView() {
     load();
   }, [load]);
 
+  // Saved right away; errors are shown by the picker.
+  async function saveAvatar(avatar) {
+    setSavingAvatar(true);
+    try {
+      updateUser(avatar ? await setAvatar(avatar) : await deleteAvatar());
+    } finally {
+      setSavingAvatar(false);
+    }
+  }
+
   return (
     <div className={home.page}>
-      <Card className={styles.card}>
-        <span className={styles.avatar} aria-hidden="true">
-          {user.full_name.trim().charAt(0).toUpperCase()}
-        </span>
+      <span className="path-label">{strings.paths.profile}</span>
+      <Card brackets className={styles.card}>
+        <Avatar name={user.full_name} src={user.avatar} className={styles.avatar} />
         <div className={styles.info}>
           <h1 className={styles.name}>{user.full_name}</h1>
           <dl className={styles.fields}>
@@ -54,6 +66,12 @@ export default function ProfileView() {
               <dd>{formatDate(user.created_at)}</dd>
             </div>
           </dl>
+          <div className={styles.photo}>
+            <AvatarPicker name={user.full_name} value={user.avatar} onChange={saveAvatar}
+              busy={savingAvatar}
+              preview={false}
+            />
+          </div>
         </div>
       </Card>
 

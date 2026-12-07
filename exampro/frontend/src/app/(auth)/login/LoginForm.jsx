@@ -43,7 +43,8 @@ export default function LoginForm({ next }) {
   }
 
   return (
-    <Card className={styles.card}>
+    <Card brackets className={styles.card}>
+      <span className="path-label">{strings.paths.login}</span>
       <h1 className={styles.title}>{strings.auth.loginTitle}</h1>
       <p className={styles.subtitle}>{strings.auth.loginSubtitle}</p>
       <form className={styles.form} method="post" onSubmit={onSubmit}>

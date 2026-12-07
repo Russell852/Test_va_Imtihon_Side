@@ -74,12 +74,14 @@ export async function login({ email, password }) {
 }
 
 // teacherCode is optional; with the right code the account becomes a teacher.
-export async function register({ email, password, fullName, teacherCode }) {
+// avatar: optional data URL (see lib/avatar.js).
+export async function register({ email, password, fullName, teacherCode, avatar }) {
   const data = await api.post("/auth/register", {
     email,
     password,
     full_name: fullName,
     teacher_code: teacherCode || null,
+    avatar: avatar || null,
   });
   setToken(data.access_token);
   return data.user;
@@ -87,6 +89,15 @@ export async function register({ email, password, fullName, teacherCode }) {
 
 export function getMe(opts) {
   return api.get("/auth/me", opts);
+}
+
+// Own profile picture. Both return the updated user.
+export function setAvatar(avatar) {
+  return api.put("/auth/me/avatar", { avatar });
+}
+
+export function deleteAvatar() {
+  return api.del("/auth/me/avatar");
 }
 
 export function logout() {

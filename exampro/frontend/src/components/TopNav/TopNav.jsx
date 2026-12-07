@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "@/components/AuthProvider/AuthProvider";
+import Avatar from "@/components/Avatar/Avatar";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import strings from "@/lib/strings.uz";
 import { useHydrated } from "@/lib/useHydrated";
@@ -10,7 +11,7 @@ import styles from "./TopNav.module.css";
 
 // role: shown only to that role; no role = everyone. match: other sections that light it up.
 const ITEMS = [
-  { href: "/", label: strings.nav.home },
+  { href: "/dashboard", label: strings.nav.home },
   // Mashg'ulotlar = exams + C++ problems + tests; their detail pages keep their own URLs.
   { href: "/practice", label: strings.nav.practice, match: ["/exams", "/problems", "/tests", "/attempts"] },
   { href: "/questions", label: strings.nav.questions, role: "teacher" },
@@ -20,7 +21,6 @@ const ITEMS = [
 ];
 
 function isActive(pathname, { href, match = [] }) {
-  if (href === "/") return pathname === "/";
   return [href, ...match].some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
@@ -35,7 +35,7 @@ export default function TopNav() {
   return (
     <header className={styles.bar}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand}>
+        <Link href="/dashboard" className={styles.brand}>
           <svg className={styles.logo} viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Z" />
             <path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8-7-3.8Z" />
@@ -61,10 +61,13 @@ export default function TopNav() {
 
         <div className={styles.actions}>
           {user && (
-            <span className={styles.user}>
-              <span className={styles.userName}>{user.full_name}</span>
-              <span className={styles.userRole}>{strings.roles[user.role]}</span>
-            </span>
+            <Link href="/profile" className={styles.userLink}>
+              <span className={styles.user}>
+                <span className={styles.userName}>{user.full_name}</span>
+                <span className={styles.userRole}>{strings.roles[user.role]}</span>
+              </span>
+              <Avatar name={user.full_name} src={user.avatar} className={styles.avatar} />
+            </Link>
           )}
           <ThemeToggle />
           {user && (

@@ -38,7 +38,15 @@ export default function AuthProvider({ children }) {
     router.replace("/login");
   }, [router]);
 
-  const value = useMemo(() => ({ ...session, reload, logout }), [session, reload, logout]);
+  // After the user changes own data (e.g. the profile picture) the API returns the new user.
+  const updateUser = useCallback((user) => {
+    setSession((prev) => (prev.status === "authenticated" ? { ...prev, user } : prev));
+  }, []);
+
+  const value = useMemo(
+    () => ({ ...session, reload, logout, updateUser }),
+    [session, reload, logout, updateUser],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
@@ -58,7 +66,7 @@ export function GuestRedirect() {
   return null;
 }
 
-// { status: "loading" | "authenticated" | "anonymous" | "error", user, error, reload, logout }
+// { status: "loading" | "authenticated" | "anonymous" | "error", user, error, reload, logout, updateUser }
 export function useSession() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useSession must be used inside <AuthProvider>");
@@ -67,7 +75,7 @@ export function useSession() {
 
 // For components rendered inside <RequireAuth>: the user is guaranteed.
 export function useAuth() {
-  const { user, logout } = useSession();
+  const { user, logout, updateUser } = useSession();
   if (!user) throw new Error("useAuth must be used inside <RequireAuth>");
-  return { user, logout };
+  return { user, logout, updateUser };
 }

@@ -183,6 +183,7 @@ export default function QuestionsView() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
+          <span className="path-label">{strings.paths.questions}</span>
           <h1 className={styles.title}>{t.title}</h1>
           <p className={styles.subtitle}>{t.subtitle}</p>
         </div>

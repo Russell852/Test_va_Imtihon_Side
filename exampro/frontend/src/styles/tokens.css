@@ -1,60 +1,84 @@
 /*
  * Design tokens. The ONLY place where raw colors live.
- * :root = light theme (docs/design/Dizayn.png), [data-theme="dark"] overrides it.
+ * Palette (design-ref/REDESIGN.md): 60% Ink Navy #141B2D, 30% Pearl White #F4F1EA, 10% Electric Coral #FF5A4E.
+ * :root = light theme, [data-theme="dark"] overrides it (dark is the default theme).
  * <html data-theme> is set before first paint by the inline script in app/layout.jsx.
+ * Fonts: --font-outfit / --font-jetbrains are set by next/font on <html> (app/layout.jsx).
  */
 :root {
   color-scheme: light;
 
-  --color-primary: #5b3fd0;
-  --color-primary-dark: #4a2fb8;
-  --color-primary-soft: #ece9fb;
-  --color-on-primary: #ffffff;
-  --color-bg: #f5f4fd;
-  --color-surface: #ffffff;
-  --color-border: #e6e3f5;
-  --color-text: #1c1b3a;
-  --color-muted: #6b6a85;
-  --color-success: #2e9e5b;
-  --color-success-bg: #e3f6e8;
-  --color-warning: #d9831a;
-  --color-warning-bg: #fff0dc;
-  --color-danger: #d94545;
-  --color-danger-bg: #ffe5e5;
-  --color-focus: #5b3fd0;
+  /* Light: Pearl White background, Ink Navy text. Coral only on buttons, progress, icons. */
+  --color-primary: #ff5a4e;
+  --color-primary-dark: #d9473c; /* deeper coral: gradients, illustration shade */
+  --color-primary-hover: #ff7366; /* primary button hover */
+  --color-primary-soft: rgba(255, 90, 78, 0.15); /* badge, active nav, icon box */
+  --color-primary-text: #b5362b; /* coral for links / small text on light bg (>= 5:1) */
+  --color-on-primary: #141b2d; /* text on coral: Ink Navy, never white */
+  --color-bg: #f4f1ea;
+  --color-surface: #fbfaf6;
+  --color-hover: #ebe7dd;
+  --color-border: #dcd7cb;
+  --color-text: #141b2d;
+  --color-muted: #575d6d;
+  --color-success: #17734a;
+  --color-success-bg: rgba(61, 214, 140, 0.18);
+  --color-warning: #9a5b00;
+  --color-warning-bg: rgba(255, 181, 71, 0.2);
+  --color-danger: #b5362b;
+  --color-danger-bg: rgba(255, 90, 78, 0.15);
+  --color-focus: #b5362b;
 
-  /* Illustrations (Bosh sahifa hero, exam banner): drawn with these only. */
+  /* Code editor and terminal blocks stay dark in both themes. */
+  --color-code-bg: #141b2d;
+  --color-code-text: #f4f1ea;
+  --color-code-border: #2a3350;
+  --color-code-muted: #a3a6ae;
+
+  /* 0/1 rain background (components/CodeRain). */
+  --rain-head: #ff5a4e;
+  --rain-trail: #141b2d;
+
+  /* Illustrations: drawn with these only. */
   --illus-skin: #f3c6a3;
   --illus-skin-shade: #e3a982;
-  --illus-hair: #2a2150;
-  --illus-device: #34315a;
-  --illus-device-light: #8c88b8;
-  --illus-desk: #ddd8f5;
-  --illus-paper: #ffffff;
-  --illus-plant: #2e9e5b;
-  --illus-plant-dark: #237a46;
-  --illus-pot: #f0a35e;
-  --illus-accent: #ffb547;
+  --illus-hair: #141b2d;
+  --illus-device: #2a3350;
+  --illus-device-light: #a3a6ae;
+  --illus-desk: #e3ded2;
+  --illus-paper: #fbfaf6;
+  --illus-plant: #17734a;
+  --illus-plant-dark: #0f5636;
+  --illus-pot: #d9473c;
+  --illus-accent: #ff5a4e;
 
-  --radius-card: 16px;
-  --radius-control: 10px;
+  /* Shape: small radius, 1px border instead of a shadow. */
+  --radius-card: 8px;
+  --radius-sm: 6px;
+  --radius-control: 6px;
   --radius-pill: 999px;
-  --shadow-card: 0 2px 12px rgba(60, 40, 160, 0.08);
+  --shadow-card: 0 0 0 1px var(--color-border);
   --shadow-nav: 0 1px 0 var(--color-border);
 
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: var(--font-outfit), "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono",
+    monospace;
+  --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.75rem;
+  --letter-spacing-label: 0.12em;
 
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48. */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 48px;
 
   --nav-height: 64px;
   --content-max: 1200px;
@@ -63,34 +87,45 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-primary: #7c63f0;
-  --color-primary-dark: #6a50e0;
-  --color-primary-soft: #2a2554;
-  --color-on-primary: #ffffff;
-  --color-bg: #12112a;
-  --color-surface: #1c1b3a;
-  --color-border: #2e2c55;
-  --color-text: #ecebff;
-  --color-muted: #9d9bc0;
-  --color-success: #4cc27e;
-  --color-success-bg: rgba(76, 194, 126, 0.2);
-  --color-warning: #f0a040;
-  --color-warning-bg: rgba(240, 160, 64, 0.2);
-  --color-danger: #f06a6a;
-  --color-danger-bg: rgba(240, 106, 106, 0.2);
-  --color-focus: #a796ff;
+  --color-primary: #ff5a4e;
+  --color-primary-dark: #e0483d;
+  --color-primary-hover: #ff7366;
+  --color-primary-soft: rgba(255, 90, 78, 0.15);
+  --color-primary-text: #ff7366; /* a touch lighter than primary: >= 4.5:1 also on primary-soft */
+  --color-on-primary: #141b2d;
+  --color-bg: #141b2d;
+  --color-surface: #1b2338;
+  --color-hover: #222b43;
+  --color-border: #2a3350;
+  --color-text: #f4f1ea;
+  --color-muted: #a3a6ae;
+  --color-success: #3dd68c;
+  --color-success-bg: rgba(61, 214, 140, 0.15);
+  --color-warning: #ffb547;
+  --color-warning-bg: rgba(255, 181, 71, 0.15);
+  --color-danger: #ff7366; /* same reason as primary-text (danger badge text) */
+  --color-danger-bg: rgba(255, 90, 78, 0.15);
+  --color-focus: #ff7366;
+
+  --color-code-bg: #0f1424;
+  --color-code-text: #f4f1ea;
+  --color-code-border: #2a3350;
+  --color-code-muted: #a3a6ae;
+
+  --rain-head: #ff5a4e;
+  --rain-trail: #f4f1ea;
 
   --illus-skin: #e0ae8a;
   --illus-skin-shade: #c99470;
-  --illus-hair: #120f2a;
-  --illus-device: #4a4680;
-  --illus-device-light: #9d99d0;
-  --illus-desk: #2f2b5c;
-  --illus-paper: #26244a;
-  --illus-plant: #4cc27e;
-  --illus-plant-dark: #35995e;
-  --illus-pot: #d98a48;
-  --illus-accent: #f0a040;
+  --illus-hair: #0d1220;
+  --illus-device: #2a3350;
+  --illus-device-light: #a3a6ae;
+  --illus-desk: #222b43;
+  --illus-paper: #1b2338;
+  --illus-plant: #3dd68c;
+  --illus-plant-dark: #2aa86b;
+  --illus-pot: #e0483d;
+  --illus-accent: #ff5a4e;
 
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 0 0 1px var(--color-border);
 }

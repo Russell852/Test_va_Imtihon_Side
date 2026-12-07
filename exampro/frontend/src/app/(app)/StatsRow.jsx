@@ -4,7 +4,7 @@ import styles from "./home.module.css";
 
 const s = strings.stats;
 
-function pct(value) {
+export function pct(value) {
   return value === null ? "—" : `${value}%`;
 }
 

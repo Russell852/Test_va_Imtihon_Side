@@ -9,23 +9,35 @@
   font-weight: 600;
 }
 
+/* Dark editor in both themes. */
 .code {
   width: 100%;
   min-height: 160px;
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-code-border);
   border-radius: var(--radius-control);
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  caret-color: var(--color-primary);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  line-height: 1.55;
+  line-height: 1.6;
   tab-size: 4;
   /* Code must show "<<" as typed, not as a font ligature. */
   font-variant-ligatures: none;
   resize: vertical;
   white-space: pre;
   overflow: auto;
+  transition: border-color 0.15s ease;
+}
+
+.code::selection {
+  background: var(--color-primary-soft);
+}
+
+.code:focus {
+  outline: none;
+  border-color: var(--color-primary);
 }
 
 .code:focus-visible {
@@ -34,7 +46,7 @@
 }
 
 .code[readonly] {
-  opacity: 0.9;
+  color: var(--color-code-muted);
 }
 
 .hint {

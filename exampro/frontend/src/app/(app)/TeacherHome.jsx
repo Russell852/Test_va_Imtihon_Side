@@ -57,8 +57,9 @@ export default function TeacherHome({ user }) {
   }, [load]);
 
   const hero = (
-    <Card className={styles.hero}>
+    <Card brackets className={styles.hero}>
       <div className={styles.heroText}>
+        <span className="path-label">{h.path}</span>
         <h1 className={styles.heroTitle}>{h.welcome(user.full_name.split(" ")[0])}</h1>
         <p className={styles.muted}>{h.teacherSubtitle}</p>
         <Link href="/practice" className={styles.primaryButton}>

@@ -13,8 +13,9 @@
 }
 
 .title {
-  margin: 0;
-  font-size: var(--font-size-xl);
+  margin: var(--space-2) 0 0;
+  font-size: 2rem;
+  line-height: 1.15;
 }
 
 .subtitle {
@@ -32,6 +33,9 @@
   border-radius: var(--radius-control);
   font-size: var(--font-size-sm);
   font-weight: 600;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .primaryLink {
@@ -40,41 +44,54 @@
 }
 
 .primaryLink:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .linkButton {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
 .linkButton:hover {
-  outline: 1px solid var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-hover);
 }
 
 .tabs {
-  display: flex;
-  gap: var(--space-1);
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
   flex-wrap: wrap;
 }
 
 .tab {
-  min-height: 40px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-4);
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-muted);
   font: inherit;
   font-size: var(--font-size-sm);
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
-.tabActive {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
 }
 
 .filters {
@@ -86,6 +103,7 @@
 .notice {
   margin: 0;
   padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-success);
   border-radius: var(--radius-control);
   background: var(--color-success-bg);
   color: var(--color-success);
@@ -105,6 +123,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  transition: border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--color-primary);
 }
 
 .badges {
@@ -116,7 +139,8 @@
 
 .points {
   margin-left: auto;
-  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
   color: var(--color-muted);
 }
 
@@ -138,6 +162,11 @@
   overflow-wrap: anywhere;
 }
 
+.optionList ::marker {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+
 .correctOption {
   color: var(--color-success);
   font-weight: 600;
@@ -153,6 +182,8 @@
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
 }
 
 .error {

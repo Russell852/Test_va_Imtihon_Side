@@ -2,7 +2,7 @@ import Link from "next/link";
 import Badge from "@/components/Badge/Badge";
 import { formatDate } from "@/lib/format";
 import strings from "@/lib/strings.uz";
-import styles from "./home.module.css";
+import styles from "./student-home.module.css";
 
 const t = strings.results;
 
@@ -13,6 +13,7 @@ export function ResultBadge({ row }) {
   return <Badge tone={row.passed ? "success" : "danger"}>{row.passed ? t.passed : t.failed}</Badge>;
 }
 
+// So'nggi natijalar on the student Bosh sahifa.
 export default function RecentResults({ rows }) {
   return (
     <ul className={styles.list}>
@@ -22,7 +23,7 @@ export default function RecentResults({ rows }) {
             <Link href={`/attempts/${row.attempt_id}`} className={styles.listTitle}>
               {row.title}
             </Link>
-            <span className={styles.muted}>
+            <span className={styles.listMeta}>
               {t.kinds[row.kind]} • {formatDate(row.submitted_at)}
             </span>
           </div>
