@@ -3,6 +3,8 @@ from functools import lru_cache
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+DEV_TUNNEL_ORIGIN_REGEX = r"https://[a-z0-9-]+\.[a-z0-9-]+\.devtunnels\.ms"
+
 
 class Settings(BaseSettings):
     """App config from env vars (and backend/.env or ../.env for local dev)."""
@@ -16,6 +18,9 @@ class Settings(BaseSettings):
     test_database_url: str = "postgresql+psycopg://exampro:exampro@localhost:5433/exampro_test"
     # Comma-separated list of allowed browser origins.
     cors_origins: str = "http://localhost:3000"
+    # Extra origins as a regex (e.g. temporary tunnels). Unset in development = VS Code
+    # port forwarding (dev tunnels) is allowed; unset elsewhere = no regex.
+    cors_origin_regex: str | None = None
 
     # Auth. JWT_SECRET must be set (long random string) outside development.
     jwt_secret: str = ""
@@ -41,6 +46,13 @@ class Settings(BaseSettings):
                 raise ValueError("JWT_SECRET must be set when APP_ENV is not 'development'")
             # Dev only: fixed placeholder so tokens survive uvicorn --reload.
             self.jwt_secret = "dev-only-insecure-jwt-secret-do-not-use-in-production"
+        return self
+
+    @model_validator(mode="after")
+    def _default_cors_regex(self) -> "Settings":
+        if self.cors_origin_regex is None and self.app_env == "development":
+            # https://<id>-3000.<region>.devtunnels.ms (VS Code "Ports" tab)
+            self.cors_origin_regex = DEV_TUNNEL_ORIGIN_REGEX
         return self
 
     @property

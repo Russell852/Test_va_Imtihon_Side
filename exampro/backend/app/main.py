@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session
 from starlette.concurrency import run_in_threadpool
@@ -51,11 +52,19 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
+        allow_origin_regex=settings.cors_origin_regex,
         allow_credentials=False,
         allow_methods=["*"],
-        allow_headers=["Authorization", "Content-Type"],
+        # The last one lets API calls skip the dev tunnel's browser warning page.
+        allow_headers=["Authorization", "Content-Type", "X-Tunnel-Skip-AntiPhishing-Page"],
     )
     register_error_handlers(app)
+
+    @app.get("/", include_in_schema=False)
+    def root() -> RedirectResponse:
+        # Opening the bare API address (localhost:8000 or a tunnel) shows the docs, not 404.
+        return RedirectResponse("/docs")
+
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(groups.router)
