@@ -1,8 +1,22 @@
 // The ONLY place that talks to the backend. Components call these functions, never fetch().
 import strings from "@/lib/strings.uz";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+const LOCAL_API_URL = "http://localhost:8000/api/v1";
+const DEV_TUNNEL_HOST = ".devtunnels.ms";
 const TOKEN_KEY = "token";
+
+// NEXT_PUBLIC_API_URL wins. Otherwise: opened through VS Code port forwarding
+// (https://<id>-3000.<region>.devtunnels.ms) -> the API's tunnel on port 8000; else localhost.
+function apiUrl() {
+  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
+  if (typeof window !== "undefined") {
+    const { protocol, hostname } = window.location;
+    if (hostname.endsWith(DEV_TUNNEL_HOST)) {
+      return `${protocol}//${hostname.replace(/-\d+\./, "-8000.")}/api/v1`;
+    }
+  }
+  return LOCAL_API_URL;
+}
 
 export class ApiError extends Error {
   constructor(code, status, detail) {
@@ -32,10 +46,13 @@ async function request(path, { method = "GET", body, signal } = {}) {
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
+  const base = apiUrl();
+  // Dev tunnels answer browsers with a warning page first; this header skips it for API calls.
+  if (base.includes(DEV_TUNNEL_HOST)) headers["X-Tunnel-Skip-AntiPhishing-Page"] = "true";
 
   let res;
   try {
-    res = await fetch(`${API_URL}${path}`, {
+    res = await fetch(`${base}${path}`, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
